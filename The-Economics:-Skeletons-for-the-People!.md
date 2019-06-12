@@ -16,22 +16,20 @@ Assuming image chunks stored as 128x128x64:
 15.6 TVx / (128x128x64 voxels/file) = 14.9 million files
 14.9e6 files * ($4 per ten million files) = $5.95
 
-Assume 500M segmentation labels are fractured into 2 billion fragments via chunking:
-2B PUT requests * 5 $/million PUTs = $10000
+Assume segmentation labels are fractured into about 1.5 billion fragments after chunking:
+2.3B PUT requests * 5 $/million PUTs = $11,500
 
-First pass approximate cost $10000 to $12000.
+First pass approximate cost $12.5k.
 
 Post-processing follows and is also dominated by file creation. Since you'll make 1 
-file per label, the cost is about:
+file per label, the cost is something less than 2x but we'll use 2x to be safe.
 
-500M files * (5 $/million) = $2500
-
-Total should be < $15k, but job misconfigurations can balloon that. 
+Total should be < $24k, but job misconfigurations can balloon that. 
 ```
 
 Of course your milage may vary. Make sure you perform experiments on your own hardware and use prices applicable to them. Obviously, the biggest cost is file creation and we're working on ways to reduce that soon. Stay tuned.
 
-If you think these numbers are too steep "for the people", you should have seen what they used to be: >$80k to >$500k. 
+If you think these numbers are too steep "for the people", you should have seen what they used to be: >$129k to >$500k. 
 
 Also of course, these are example calculations and not any kind of guarantee. 
 
