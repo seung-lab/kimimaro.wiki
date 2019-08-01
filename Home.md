@@ -4,4 +4,4 @@ Did you know that Kimimaro is an anime character that can control his bone struc
 
 # Topics
 
-- [The Economics: Skeletons for the People!](https://github.com/seung-lab/kimimaro/wiki/The-Economics:-Skeletons-for-the-People!)
+- [The Economics: Skeletons for the People](https://github.com/seung-lab/kimimaro/wiki/The-Economics:-Skeletons-for-the-People)
