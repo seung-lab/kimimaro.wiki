@@ -8,7 +8,7 @@ Where the units of `D(x,y,z)` and `const` are physical units (e.g. nanometers), 
 
 However, what does that mean practically?  
 
-![](https://user-images.githubusercontent.com/2517065/62669807-034e3700-b95f-11e9-9d1d-7b28822a2425.jpeg)  
+![Depiction of four different situations where const varies but scale is set to zero.](https://user-images.githubusercontent.com/2517065/62669807-034e3700-b95f-11e9-9d1d-7b28822a2425.jpeg)  
 
-![](https://user-images.githubusercontent.com/2517065/62669808-034e3700-b95f-11e9-8b6a-dd3f94f578e9.jpeg)
+![Depiction of two situations where scale varies but const is set to zero.](https://user-images.githubusercontent.com/2517065/62669808-034e3700-b95f-11e9-8b6a-dd3f94f578e9.jpeg)
 
