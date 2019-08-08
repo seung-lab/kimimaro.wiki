@@ -28,8 +28,8 @@ If this guide is helpful for people, I might expand it.
 <p>5. Use Dijkstra's shortest path algorithm to draw a path from the root (s) to the target (t), which is the most geodesicaly distant point from s, through the penalty field P.</p>
 
 <img width=512 src="https://user-images.githubusercontent.com/2517065/62669804-034e3700-b95f-11e9-9ce0-6ac6b0d675b6.jpeg" alt="The region of the shape (and some outside of the shape) surrounding the previously drawn path is invalidated." />
-<p>6. Invalidate foregound voxels by rolling a ball of dynamic radius `r(x,y,z)` down the path.</p>
-<p>`r(x,y,z) = scale * D(x,y,z) + const` where `D(x,y,z)` is the value of the distance transform at that voxel. `scale` and `const` are user provided.</p>
+<p>6. Invalidate foregound voxels by rolling a ball of dynamic radius <code>r(x,y,z)</code> down the path.</p>
+<p><code>r(x,y,z) = scale * D(x,y,z) + const</code> where <code>D(x,y,z)</code> is the value of the distance transform at that voxel. <code>scale</code> and <code>const</code> are user provided.</p>
 
 
 
