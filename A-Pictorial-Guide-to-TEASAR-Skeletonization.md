@@ -24,3 +24,15 @@ If this guide is helpful for people, I might expand it.
 <p>Sometimes the value of P(x,y,z) can collapse lower than float32 precision which would cause the skeleton path to wander randomly. We add a small gradient to provide direction in those cases. P(x,y,z) = k * (1 - D / max(D)^1.01) ^ r + D<sub>r</sub> / max(D<sub>r</sub>)</p>
 <p>D<sub>r</sub> is a field of geodesic distances from the root.</p>
 
+<img width=512 src="https://user-images.githubusercontent.com/2517065/62669802-02b5a080-b95f-11e9-8bd5-30b9636ff658.jpeg" alt="Drawing a path from point s (the root) to point t through the original Y-fork shape." />
+<p>5. Use Dijkstra's shortest path algorithm to draw a path from the root (s) to the target (t), which is the most geodesicaly distant point from s, through the penalty field P.</p>
+
+<img width=512 src="https://user-images.githubusercontent.com/2517065/62669804-034e3700-b95f-11e9-9ce0-6ac6b0d675b6.jpeg" alt="The region of the shape (and some outside of the shape) surrounding the previously drawn path is invalidated." />
+<p>6. Invalidate foregound voxels by rolling a ball of dynamic radius `r(x,y,z)` down the path.</p>
+<p>`r(x,y,z) = scale * D(x,y,z) + const` where `D(x,y,z)` is the value of the distance transform at that voxel. `scale` and `const` are user provided.</p>
+
+
+
+
+
+
