@@ -4,6 +4,10 @@ Below is an illustrated guide for the basic outline of how Kimimaro skeletonizes
 
 If this guide is helpful for people, I might expand it.
 
+# Short Narrative
+
+This algorithm works by finding a root point on a 3D object and then serially tracing paths via dijksta's shortest path algorithm through a penalty field to the most distant unvisited point. After each pass, there is a sphere (really implemented as a circumscribing cube) that expands around each vertex in the current path that marks part of the object as visited.
+
 # Guide
 <img width=512 src="https://user-images.githubusercontent.com/2517065/62669795-02b5a080-b95f-11e9-9196-61901f08c28a.jpeg" />
 <p>1. TEASAR Skeletonization 2D Examples. You have a shape. A shape with a Y-fork in it is depicted.</p>
@@ -33,7 +37,6 @@ If this guide is helpful for people, I might expand it.
 
 <img width=512 src="https://user-images.githubusercontent.com/2517065/62669806-034e3700-b95f-11e9-9e5d-717fe82970b8.jpeg" alt="A path is drawn from root s to a new point t on the other branch of the Y-fork that was not invalidated." />
 <p>7. Draw a path to the next surviving max distance point and invalidate. Repeat until no foreground voxels survive.</p>
-
 
 
 
