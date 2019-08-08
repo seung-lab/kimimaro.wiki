@@ -1,6 +1,6 @@
 # Introduction
 
-Below is an illustrated guide for the basic outline of how Kimimaro skeletonizes a label in a 3D image. For clarity, this guide does not necessarily present the steps in the same order as the code does. There are some deviations from base TEASAR which will be noted. We also do not cover the important effects of e.g. `fix_branches` or `fix_borders`, nor do we cover the Preamble or handling of multiple labels. The idea is to give you a basic intuition for the algorithm so that the more detailed descriptions become more intelligible. 
+Below is an illustrated guide for the basic outline of how Kimimaro skeletonizes a label in a 3D image. For clarity, this guide does not necessarily present the steps in the same order as the code does. There are some deviations from base TEASAR which will be noted. We also do not cover the important effects of e.g. `fix_branches` or `fix_borders`, nor do we cover the Preamble or handling of multiple labels. The idea is to give you a basic intuition for the algorithm so that the more detailed descriptions become intelligible. 
 
 If this guide is helpful for people, I might expand it.
 
@@ -12,6 +12,9 @@ If this guide is helpful for people, I might expand it.
 <img width=512 src="https://user-images.githubusercontent.com/2517065/62669797-02b5a080-b95f-11e9-98a0-188e20a2bf10.jpeg" /> 
 <p>3. Find the furthest point from this starting voxel. This is the root.</p>
 <img width=512 src="https://user-images.githubusercontent.com/2517065/62669798-02b5a080-b95f-11e9-8a5e-eac27489a4fb.jpeg" />
-<p>4. Create a penalty field to guide skeletons through the center of the shape. D(x,y,z) is the euclidean distance of each pixel from the boundary. (L2 norm).</p>
+<p>4a. Create a penalty field to guide skeletons through the center of the shape. D(x,y,z) is the euclidean distance of each pixel from the boundary. (L2 norm).</p>
 <p>i.e. we are computing the <a href="https://github.com/seung-lab/euclidean-distance-transform-3d/">Euclidean Distance Transform</a>. For example, here is the distance transform of a square:</p>
 <img width=512 src="https://user-images.githubusercontent.com/2517065/62671288-43fc7f00-b964-11e9-97fa-cff393a1f3d8.png" alt="euclidean distance transform of an isotropic dimension square." />
+<br>
+<img width=512 src="https://user-images.githubusercontent.com/2517065/62669799-02b5a080-b95f-11e9-8580-2cdb95aef0b9.jpeg" />
+<p>4b. Create a penalty field to guide skeletons through the center of the shape. <b>P</b>(x,y,z) is a field that is valued low in the center of an object and high at the edges. (Darker is higher value).</p>
