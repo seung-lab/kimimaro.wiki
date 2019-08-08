@@ -25,7 +25,7 @@ If this guide is helpful for people, I might expand it.
 <p>D<sub>r</sub> is a field of geodesic distances from the root.</p>
 
 <img width=512 src="https://user-images.githubusercontent.com/2517065/62669802-02b5a080-b95f-11e9-8bd5-30b9636ff658.jpeg" alt="Drawing a path from point s (the root) to point t through the original Y-fork shape." />
-<p>5. Use Dijkstra's shortest path algorithm to draw a path from the root (s) to the target (t), which is the most geodesicaly distant point from s, through the penalty field P.</p>
+<p>5. Use Dijkstra's shortest path algorithm to draw a path from the root (s) to the target (t), which is the most geodesicaly distant point from s, through the penalty field P. In original TEASAR, the selection of the target involved the PDRF, but we found the results were more sensible by using just the distance from source field.</p>
 
 <img width=512 src="https://user-images.githubusercontent.com/2517065/62669804-034e3700-b95f-11e9-9ce0-6ac6b0d675b6.jpeg" alt="The region of the shape (and some outside of the shape) surrounding the previously drawn path is invalidated." />
 <p>6. Invalidate foregound voxels by rolling a ball of dynamic radius <code>r(x,y,z)</code> down the path.</p>
