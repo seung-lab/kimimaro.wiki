@@ -13,4 +13,5 @@ If this guide is helpful for people, I might expand it.
 <p>3. Find the furthest point from this starting voxel. This is the root.</p>
 <img width=512 src="https://user-images.githubusercontent.com/2517065/62669798-02b5a080-b95f-11e9-8a5e-eac27489a4fb.jpeg" />
 <p>4. Create a penalty field to guide skeletons through the center of the shape. D(x,y,z) is the euclidean distance of each pixel from the boundary. (L2 norm).</p>
-<p>i.e. we are computing the <a href="https://github.com/seung-lab/euclidean-distance-transform-3d/">Euclidean Distance Transform</a>.</p>
+<p>i.e. we are computing the <a href="https://github.com/seung-lab/euclidean-distance-transform-3d/">Euclidean Distance Transform</a>. For example, here is the distance transform of a square:</p>
+<img width=512 src="https://user-images.githubusercontent.com/2517065/62671288-43fc7f00-b964-11e9-97fa-cff393a1f3d8.png" alt="euclidean distance transform of an isotropic dimension square." />
