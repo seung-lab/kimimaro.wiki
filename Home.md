@@ -1,6 +1,6 @@
 # Why "Kimimaro"?
 
-Did you know that Kimimaro is an anime character that can control his bone structure? It's true! 🌠
+Did you know that Kimimaro is an anime character that controls his bone structure? It's true! 🌠
 
 # Topics
 
