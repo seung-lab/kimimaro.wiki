@@ -4,7 +4,7 @@ Newcomers to Kimimaro often lack an intuition for how to set parameters. Most of
 
 `r(x,y,z) = scale * D(x,y,z) + const` 
 
-Where the units of `D(x,y,z)` and `const` are physical units (e.g. nanometers), and the output is in physical units. D(x,y,z) is the euclidean distance to the boundary of the shape at that voxel.
+Where the units of `D(x,y,z)` and `const` are physical units (e.g. nanometers), `scale` is dimensionless, and the output is in physical units. `D(x,y,z)` is the euclidean distance to the boundary of the shape at that voxel.
 
 However, what does that mean practically?  
 
