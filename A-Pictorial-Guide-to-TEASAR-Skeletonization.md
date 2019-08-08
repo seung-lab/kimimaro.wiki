@@ -31,7 +31,8 @@ If this guide is helpful for people, I might expand it.
 <p>6. Invalidate foregound voxels by rolling a ball of dynamic radius <code>r(x,y,z)</code> down the path.</p>
 <p><code>r(x,y,z) = scale * D(x,y,z) + const</code> where <code>D(x,y,z)</code> is the value of the distance transform at that voxel. <code>scale</code> and <code>const</code> are user provided.</p>
 
-
+<img width=512 src="https://user-images.githubusercontent.com/2517065/62669806-034e3700-b95f-11e9-9e5d-717fe82970b8.jpeg" alt="A path is drawn from root s to a new point t on the other branch of the Y-fork that was not invalidated." />
+<p>7. Draw a path to the next surviving max distance point and invalidate. Repeat until no foreground voxels survive.</p>
 
 
 
