@@ -74,5 +74,5 @@ compute time, roughly similar to the first pass = $42
 
 Comparison = $244 or 301 GVx/$
 ```
-The bulk of the cost from this procedure resided in compute rather than file creation. It should be possible to more efficiently utilize compute power with further development which will improve the cost ratio considerably.
+The bulk of the cost from this procedure resided in compute rather than file creation. It should be possible to more efficiently utilize compute power with further development which will improve the cost ratio considerably. For example, if 16 cores were used, the cost would drop to $97 or 750 GVx/$
 
