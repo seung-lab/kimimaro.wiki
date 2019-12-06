@@ -66,5 +66,5 @@ instance with such long running jobs.
 
 Total = $277.05 or about 265 GVx/$
 ```
-On a voxel basis, that's about a 3.3x improvement in cost. Notably, the bulk of the cost from this procedure resided in compute rather than file creation. It should be possible to more efficiently utilize compute power with further development.
+On a per voxel basis, that's about a 3.3x improvement in cost. Notably, the bulk of the cost from this procedure resided in compute rather than file creation. It should be possible to more efficiently utilize compute power with further development.
 
