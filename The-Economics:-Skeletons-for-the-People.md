@@ -35,3 +35,32 @@ Also of course, these are example calculations and not any kind of guarantee.
 
 **Process petascale datasets at your own risk!**  
 
+#### An Update Regarding the Sharded Format (2019-12-06)
+
+Recently, I have been able to process a 73 TVx dataset using the new Neuroglancer sharded format. This technology is still in development, so it was executed on a 500GB RAM machine on a single core over between three to four days. We owned the postprocessing machine, but I'll price it using a similar GCP preemptible instance. The updated cost projections:
+
+```
+73.5 TVx = 248k x 297k x 999 at 4x4x40 nm resolution
+MIP 3 (typically 32x32x40 nm) =  31k x 37k x 999 = 1.1 Tvx
+Using 512x512x512 voxel tasks = 8,566 tasks  
+  
+Cloud computing using preemptible instances = $0.01 to $0.02 per vCPU/hr  
+Typical task time = 30 min (data dependent, can range from seconds to hours, make sure you test!)  
+Compute Time Cost = (8,566 tasks) * (30 min / 60 min/hr) * (0.01 to 0.02 $/hr)   
+                  = $42 to $86
+
+This generates 8,566 PUT requests during the first phase:
+
+8,566 files * $4 per million = $0.03 
+
+The skeletons were processed into about 1024 "shard" files:
+
+1024 * $4 per million = $0.004
+
+The processing time was about 72 hrs on a 500 GB instance with 56 cores (only 1 was used). A similar instance on GCP would be an n1-highmem-64 with 64 CPUs and 416 GB memory (we used about 350 GB at peak) which goes for $2.653 per hr. It's not possible to use a preemptible instance with such long running jobs.
+
+72 hrs * $2.653 / hr = $191.0
+
+Total = $277.05
+```
+That's a two order magnitude reduction in cost. While scaling this procedure will take some work, we are now operating within a regime where the skeletons may be had by "the people".
