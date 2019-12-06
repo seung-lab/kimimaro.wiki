@@ -72,7 +72,7 @@ compute time, roughly similar to the first pass = $42
 (the compute time of postprocessing has been vastly improved so I conservatively 
  used the lower amount)
 
-Comparison = $244
+Comparison = $244 or 301 GVx/$
 ```
 The bulk of the cost from this procedure resided in compute rather than file creation. It should be possible to more efficiently utilize compute power with further development which will improve the cost ratio considerably.
 
