@@ -65,6 +65,14 @@ instance with such long running jobs.
 72 hrs * $2.653 / hr = $191.0
 
 Total = $277.05 or about 265 GVx/$
+
+Using the older method, each of those 14.5 M skeletons would have incurred at least 2x PUTs:
+14.5M x 2 x $4 per million = $116
+compute time, roughly similar to the first pass = $42
+(the compute time of postprocessing has been vastly improved so I conservatively 
+ used the lower amount)
+
+Comparison = $244
 ```
-On a per voxel basis, that's about a 3.3x improvement in cost. Notably, the bulk of the cost from this procedure resided in compute rather than file creation. It should be possible to more efficiently utilize compute power with further development.
+The bulk of the cost from this procedure resided in compute rather than file creation. It should be possible to more efficiently utilize compute power with further development which will improve the cost ratio considerably.
 
