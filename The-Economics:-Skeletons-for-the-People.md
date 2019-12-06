@@ -35,7 +35,7 @@ Also of course, these are example calculations and not any kind of guarantee.
 
 **Process petascale datasets at your own risk!**  
 
-#### An Update Regarding the Sharded Format (2019-12-06)
+## An Update Regarding the Sharded Format (2019-12-06)
 
 Recently, I have been able to process a 73 TVx dataset using the new Neuroglancer sharded format. This technology is still in development, so it was executed on a 500GB RAM machine on a single core over three days. We owned the postprocessing machine, but I'll price it using a similar GCP instance. The updated cost projections:
 
