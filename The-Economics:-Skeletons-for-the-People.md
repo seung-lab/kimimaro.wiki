@@ -19,7 +19,7 @@ Assuming image chunks stored as 128x128x64:
 Assume segmentation labels are fractured into about 1.5 billion fragments after chunking:
 2.3B PUT requests * 5 $/million PUTs = $11,500
 
-First pass approximate cost $12.5k.
+First pass approximate cost $12.5k or 80 GVx/$
 
 Post-processing follows and is also dominated by file creation. Since you'll make 1 
 file per label, the cost is something less than 2x but we'll use 2x to be safe.
@@ -57,10 +57,14 @@ The skeletons were processed into about 1024 "shard" files:
 
 1024 * $4 per million = $0.004
 
-The processing time was about 72 hrs on a 500 GB instance with 56 cores (only 1 was used). A similar instance on GCP would be an n1-highmem-64 with 64 CPUs and 416 GB memory (we used about 350 GB at peak) which goes for $2.653 per hr. It's not possible to use a preemptible instance with such long running jobs.
+The processing time was about 72 hrs on a 500 GB instance with 56 cores (only 1 was used). 
+A similar instance on GCP would be an n1-highmem-64 with 64 CPUs and 416 GB memory (we used 
+about 350 GB at peak) which goes for $2.653 per hr. It's not possible to use a preemptible 
+instance with such long running jobs.
 
 72 hrs * $2.653 / hr = $191.0
 
-Total = $277.05
+Total = $277.05 or about 265 GVx/$
 ```
-That's a two order magnitude reduction in cost. While scaling this procedure will take some work, we are now operating within a regime where the skeletons may be had by "the people".
+On a voxel basis, that's about a 3.3x improvement in cost. Notably, the bulk of the cost from this procedure resided in compute rather than file creation. It should be possible to more efficiently utilize compute power with further development.
+
