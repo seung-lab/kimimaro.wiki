@@ -19,12 +19,12 @@ Assuming image chunks stored as 128x128x64:
 Assume segmentation labels are fractured into about 1.5 billion fragments after chunking:
 2.3B PUT requests * 5 $/million PUTs = $11,500
 
-First pass approximate cost $12.5k or 80 GVx/$
+First pass approximate cost $12.5k 
 
 Post-processing follows and is also dominated by file creation. Since you'll make 1 
 file per label, the cost is something less than 2x but we'll use 2x to be safe.
 
-Total should be < $24k, but job misconfigurations can balloon that. 
+Total should be < $24k (>42 GVx/$), but job misconfigurations can balloon that. 
 ```
 
 Of course your milage may vary. Make sure you perform experiments on your own hardware and use prices applicable to them. Obviously, the biggest cost is file creation and we're working on ways to reduce that soon. Stay tuned.
