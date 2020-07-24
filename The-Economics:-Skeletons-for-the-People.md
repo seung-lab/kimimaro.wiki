@@ -76,3 +76,7 @@ Comparison = $244 or 301 GVx/$
 ```
 The bulk of the cost from this procedure resided in compute rather than file creation. It should be possible to more efficiently utilize compute power with further development which will improve the cost ratio considerably. For example, if 16 cores were used, the cost would drop to $97 or 750 GVx/$
 
+## An Update Regarding the Sharded Format (2020-07-23)
+
+We were able to distribute the computation of the sharded format using ordinary google high-mem instances with one task per a core. The numbers are now substantially better than what was previously posted and you can find the core in Igneous: https://github.com/seung-lab/igneous
+
