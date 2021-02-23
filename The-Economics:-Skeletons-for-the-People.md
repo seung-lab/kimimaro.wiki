@@ -80,3 +80,8 @@ The bulk of the cost from this procedure resided in compute rather than file cre
 
 We were able to distribute the computation of the sharded format using ordinary google high-mem instances with one task per a core. The numbers are now substantially better than what was previously posted and you can find the code in Igneous: https://github.com/seung-lab/igneous
 
+## Another Update Regarding the Sharded Format (2021-02-22)
+
+During October through December, we radically improved the performance of the sharded merge operation. When using the sharded format, large scale computation can be regarded as cheap. We'll update this page soon with more accurate numbers.
+
+
