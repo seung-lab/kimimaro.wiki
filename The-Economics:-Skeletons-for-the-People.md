@@ -32,14 +32,18 @@ Egress of 883 GB of skeletons + metadata to local cluster:
 
 	883 GB * (0.08 to 0.12 $/GB) ≈ $71 to $105 egress charge
 
-For the calculation below, we’ll assume the local cluster’s time is priced according to GCP pre-emptible instances even though it was institutional resources.
+For the calculation below, we’ll assume the local cluster’s time is priced 
+according to GCP pre-emptible instances even though it was institutional 
+resources.
 
-There were 524,288 shard generation tasks. This is more than the number of step one tasks because each skeleton is computationally intensive to merge and so splitting up the work better results in reasonable task completion times.
+There were 524,288 shard generation tasks. This is more than the number of 
+step one tasks because each skeleton is computationally intensive to merge 
+and so splitting up the work better results in reasonable task completion times.
 
-# Note: Our notes did not include the timings after 
-# we introduced mmap, only an inferred ratio 
-# based on profiler info, so the times might 
-# be closer to 10-15 sec/task.
+Aside: Our notes did not include the timings after we introduced mmap, 
+only an inferred ratio based on profiler info, so the times might be 
+closer to 10-15 sec/task.
+
 Core Hours: 524,288 tasks * 30 sec/task ÷ 3600 sec/hr
 	= 4,369 core-hrs 
 Compute Cost: (4,369 core-hrs) * (0.0135 $/core-hr)
@@ -47,7 +51,8 @@ Compute Cost: (4,369 core-hrs) * (0.0135 $/core-hr)
 
 Ingress back to GCP is essentially free.
 
-The volume this processing was conducted on was about 65% of a petascale volume, so we adjust accordingly.
+The volume this processing was conducted on was about 65% of a petascale 
+volume, so we adjust accordingly.
 
 Merging cost: (1/.65) * ($59 + $105) = $252
 
