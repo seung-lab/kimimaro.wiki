@@ -64,7 +64,7 @@ As you can see, with a sophisticated approach, the skeletonization procedure can
 
 Of course your mileage may vary. Make sure you perform experiments on your own hardware and use prices applicable to them.
 
-Lastly, these are example calculations and not any kind of guarantee. Process petascale datasets at your own risk!
+**Lastly, these are example calculations and not any kind of guarantee. Process petascale datasets at your own risk!**
 
 The code used for running the procedure can be found in Igneous: 
 
